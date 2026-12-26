@@ -557,6 +557,11 @@ class TestCleanDataFilter(AbstractBaseFilterTest):
         ]
         self.assertEqual(DATA_OUT, hxl.data(DATA_IN).clean_data(latlon='geo').values)
 
+    def test_clean_latlon_out_of_range(self):
+        data = hxl.data([['#geo+lat'], ['90 01 00 S']])
+        with self.assertRaises(ValueError):
+            data.clean_data(latlon='geo').values
+
     def test_purge_malformed_data(self):
         DATA_IN = [
             ['#date', '#affected', '#geo+lat', '#geo+lon'],
