@@ -60,6 +60,14 @@ class TestLatLon(unittest.TestCase):
             self.assertAlmostEqual(c[0], coord[0], places=6)
             self.assertAlmostEqual(c[1], coord[1], places=6)
 
+    def test_coordinate_limits(self):
+        self.assertEqual(hxl.geo.parse_lat('90 00 00 S'), -90)
+        self.assertEqual(hxl.geo.parse_lon('180 00 00 E'), 180)
+        with self.assertRaises(ValueError):
+            hxl.geo.parse_lat('90 01 00 S')
+        with self.assertRaises(ValueError):
+            hxl.geo.parse_lon('-180 00 01')
+
     def test_lat_out_of_range(self):
         with self.assertRaises(ValueError):
             hxl.geo.parse_lat('91 00 00')

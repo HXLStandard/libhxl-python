@@ -89,8 +89,6 @@ def _make_degrees_digital(parts, max_deg):
     """Assemble the degrees, minutes, and seconds parts from a regular expression result into a decimal number.
     """
     num = float(parts['deg'])
-    if num > max_deg or num < max_deg*-1:
-        raise ValueError('degrees out of range {}/{}'.format(max_deg*-1, max_deg))
     if parts['min']:
         min = float(parts['min'])
         if min >= 60.0:
@@ -102,6 +100,8 @@ def _make_degrees_digital(parts, max_deg):
         if sec >= 60:
             raise ValueError('seconds must be less than 60')
         num += sec/3600.0
+    if num > max_deg:
+        raise ValueError('degrees out of range {}/{}'.format(max_deg*-1, max_deg))
     if parts.get('sign') == '-' or (parts.get('hemi') and parts['hemi'].upper() in ('S', 'W')):
         num *= -1
     return num
