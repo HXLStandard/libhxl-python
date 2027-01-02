@@ -83,6 +83,11 @@ class TestPattern(unittest.TestCase):
         self.assertTrue(pattern.is_wildcard())
         self.assertFalse(pattern.match(self.column))
 
+    def test_numeric_attribute(self):
+        column = Column.parse('#affected+injured+2017')
+        self.assertEqual({'injured', '2017'}, column.attributes)
+        self.assertTrue(TagPattern.parse('#affected+2017').match(column))
+
     def test_absolute(self):
         # don't allow exclusions in an absolute pattern
         with self.assertRaises(ValueError):
@@ -168,6 +173,15 @@ class TestDataset(unittest.TestCase):
     def test_tags(self):
         self.assertEqual([Column.parse(s).tag for s in DATA[1]], self.source.tags)
 
+    def test_numeric_attribute_tag_row(self):
+        data = hxl.data([
+            ['Country', 'Affected'],
+            ['#country', '#affected+2017'],
+            ['Kenya', '1']
+        ])
+        self.assertTrue(data.has_headers)
+        self.assertEqual({'2017'}, data.columns[1].attributes)
+
     def test_display_tags(self):
         self.assertEqual(DATA[1], self.source.display_tags)
 
@@ -230,6 +244,11 @@ class TestColumn(unittest.TestCase):
     def test_attribute_order(self):
         TAGSPEC = '#foo+b+a+c+w+x'
         self.assertEqual(TAGSPEC, Column.parse(TAGSPEC).display_tag)
+
+    def test_numeric_attribute(self):
+        column = Column.parse('#affected+injured+dineo+2017')
+        self.assertEqual({'injured', 'dineo', '2017'}, column.attributes)
+        self.assertEqual('#affected+injured+dineo+2017', column.display_tag)
 
     def test_eq(self):
         col1 = Column(tag='xxx', attributes={'b','c','a'}, header='foo')
