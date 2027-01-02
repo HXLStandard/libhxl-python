@@ -22,7 +22,7 @@ License:
 
 import collections, datetime, dateutil.parser, json, logging, re, six, unidecode
 
-__all__ = ["TOKEN_PATTERN", "normalise", "typeof", "flatten", "is_truthy", "is_empty", "is_string", "is_token", "normalise_space", "normalise_string", "is_number", "normalise_number", "is_date", "normalise_date", "is_dict", "is_list"]
+__all__ = ["TOKEN_PATTERN", "ATTRIBUTE_PATTERN", "normalise", "typeof", "flatten", "is_truthy", "is_empty", "is_string", "is_token", "normalise_space", "normalise_string", "is_number", "normalise_number", "is_date", "normalise_date", "is_dict", "is_list"]
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +34,10 @@ logger = logging.getLogger(__name__)
 
 TOKEN_PATTERN = r'[A-Za-z][_0-9A-Za-z]*'
 """A regular expression matching a single string token.
+"""
+
+ATTRIBUTE_PATTERN = r'[A-Za-z0-9][_0-9A-Za-z]*'
+"""A regular expression matching a HXL attribute token.
 """
 
 _WHITESPACE_PATTERN = re.compile(r'\s+', re.MULTILINE)

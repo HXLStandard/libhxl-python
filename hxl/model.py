@@ -59,7 +59,10 @@ class TagPattern(object):
     """
 
 
-    PATTERN = r'^\s*#?({token}|\*)((?:\s*[+-]{token})*)\s*(!)?\s*$'.format(token=hxl.datatypes.TOKEN_PATTERN)
+    PATTERN = r'^\s*#?({tag}|\*)((?:\s*[+-]{attribute})*)\s*(!)?\s*$'.format(
+        tag=hxl.datatypes.TOKEN_PATTERN,
+        attribute=hxl.datatypes.ATTRIBUTE_PATTERN
+    )
     """Constant: regular expression to match a HXL tag pattern.
     """
 
@@ -735,7 +738,10 @@ class Column(object):
     """
 
     # Regular expression to match a HXL tag
-    PATTERN = r'^\s*(#{token})((?:\s*\+{token})*)\s*$'.format(token=hxl.datatypes.TOKEN_PATTERN)
+    PATTERN = r'^\s*(#{tag})((?:\s*\+{attribute})*)\s*$'.format(
+        tag=hxl.datatypes.TOKEN_PATTERN,
+        attribute=hxl.datatypes.ATTRIBUTE_PATTERN
+    )
 
     # To tighten debugging (may reconsider later -- not really a question of memory efficiency here)
     __slots__ = ['tag', 'attributes', 'attribute_list', 'header', 'column_number']
